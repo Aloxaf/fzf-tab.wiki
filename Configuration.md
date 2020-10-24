@@ -65,6 +65,19 @@ Any extra flags for fzf-command.
 
 Default value: None
 
+### popup-pad
+
+The right and bottom padding of the popup window.
+
+It is useful when you want to get preview in the tmux popup window.
+
+```zsh
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:cd:*' popup-pad 30 0
+```
+
+Default value: None
+
 ### continuous-trigger
 
 It specifies the key to trigger a continuous completion (accept the result and start another completion immediately).
