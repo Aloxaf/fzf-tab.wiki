@@ -46,9 +46,9 @@ Default value:
 zstyle ':fzf-tab:*' fzf-command fzf
 ```
 
-### fzf-keybings
+### fzf-bindings
 
-It can be used to add custom keybings to fzf, like
+It can be used to add custom keybindings to fzf, like
 `zstyle ':z4h:fzf-complete' fzf-bindings 'tab:repeat' 'ctrl-a:toggle-all'`
 
 Default value: None
