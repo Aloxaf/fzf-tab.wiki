@@ -49,7 +49,7 @@ zstyle ':fzf-tab:*' fzf-command fzf
 ### fzf-bindings
 
 It can be used to add custom keybindings to fzf, like
-`zstyle ':z4h:fzf-complete' fzf-bindings 'tab:repeat' 'ctrl-a:toggle-all'`
+`zstyle ':fzf-tab:*' fzf-bindings 'ctrl-j:accept' 'ctrl-a:toggle-all'`
 
 Default value: None
 
