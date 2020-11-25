@@ -51,6 +51,8 @@ zstyle ':fzf-tab:*' fzf-command fzf
 It can be used to add custom keybindings to fzf, like
 `zstyle ':fzf-tab:*' fzf-bindings 'ctrl-j:accept' 'ctrl-a:toggle-all'`
 
+These bindings are simply passed through to fzf. See the fzf manual for more details.
+
 Default value: None
 
 ### fzf-preview
