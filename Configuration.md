@@ -53,6 +53,16 @@ It can be used to add custom keybindings to fzf, like
 
 These bindings are simply passed through to fzf. See the fzf manual for more details.
 
+You can use `{_FTB_INIT_}` to initialize some [special variables](https://github.com/Aloxaf/fzf-tab/wiki/Preview#variables) for further usage.
+
+Example:
+
+```zsh
+zstyle ':fzf-tab:complete:*' fzf-bindings \
+	'ctrl-v:execute-silent({_FTB_INIT_}code "$realpath")' \
+    'ctrl-e:execute-silent({_FTB_INIT_}kwrite "$realpath")'
+```
+
 Default value: None
 
 ### fzf-preview
