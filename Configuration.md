@@ -1,7 +1,7 @@
 
 ## zstyle
 
-fzf-tab use zstyle for configuration. It can give you more control over fzf-tab's behavior, eg:
+fzf-tab uses zstyle for configuration. It can give you more control over fzf-tab's behavior, eg:
 
 ```zsh
 # disable sort when completing options of any command
