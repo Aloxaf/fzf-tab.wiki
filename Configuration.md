@@ -90,6 +90,19 @@ zstyle ':fzf-tab:complete:cd:*' popup-pad 30 0
 
 Default value: None
 
+### accept-line
+
+It specifies the key to accept and run a suggestion in one keystroke.
+
+Example:
+
+```zsh
+zstyle ':fzf-tab:*' fzf-bindings 'space:accept'
+zstyle ':fzf-tab:*' accept-line enter
+```
+
+Default value: None
+
 ### continuous-trigger
 
 It specifies the key to trigger a continuous completion (accept the result and start another completion immediately).
