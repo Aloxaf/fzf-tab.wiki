@@ -112,9 +112,15 @@ Default value: `zstyle ':fzf-tab:*' continuous-trigger '/'`
 
 ### print-query
 
-Press this key will use current user input as final completion result.
+Press this key will use current user input as the final completion result ([#148](https://github.com/Aloxaf/fzf-tab/pull/148)).
 
 Default value: `zstyle ':fzf-tab:*' print-query alt-enter`
+
+### switch-group
+
+Switch over different groups ([#183](https://github.com/Aloxaf/fzf-tab/pull/183)).
+
+Default value: `zstyle ':fzf-tab:*' switch-group F1 F2`
 
 ### query-string
 
