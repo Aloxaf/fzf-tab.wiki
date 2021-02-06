@@ -58,4 +58,4 @@ zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview \
 zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-flags --preview-window=down:3:wrap
 ```
 
-## note there is a "'" symbol above to the left of the "[[ $group... " that for some reason doesn't render when copying and pasting the above text
+**NOTE: there is a `'` symbol above to the left of the `[[ $group... ` that for some reason doesn't render when copying and pasting the above text**
