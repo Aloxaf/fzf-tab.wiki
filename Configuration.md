@@ -139,7 +139,7 @@ Default value: `zstyle ':fzf-tab:*' query-string prefix input first`
 
 A prefix to indicate the color.
 
-Default value: `zstyle ':fzf-tab:*:' prefix '·'`
+Default value: `zstyle ':fzf-tab:*' prefix '·'`
 
 **NOTE:** If not set `zstyle ':completion:*:descriptions' format`, it will be set to empty.
 
