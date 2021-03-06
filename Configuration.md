@@ -79,7 +79,7 @@ Default value: None
 
 ### fzf-pad
 
-How many lines does fzf's prompt occupied.
+How many lines does fzf's prompt occupied. You may need to set this to 4 if you have set `--border` for fzf.
 
 Default value: 2
 
