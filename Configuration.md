@@ -77,6 +77,12 @@ Any extra flags for fzf-command.
 
 Default value: None
 
+### fzf-pad
+
+How many lines does fzf's prompt occupied.
+
+Default value: 2
+
 ### popup-pad
 
 The right and bottom padding of the popup window.
