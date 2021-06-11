@@ -209,6 +209,7 @@ printc() {
 
 When `zstyle ':completion:*:descriptions' format` is set, fzf-tab will display these group descriptions as headers.
 
-Set to `full` to show all descriptions, set to `brief` to only show descriptions for groups with duplicate members.
+Set to `full` to show all descriptions, set to `brief` to only show descriptions for groups with duplicate members,
+and set to `none` to hide all.
 
 Default value: `zstyle ':fzf-tab:*' show-group full`
