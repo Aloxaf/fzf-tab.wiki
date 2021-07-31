@@ -59,3 +59,81 @@ zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-flags --preview-window=do
 ```
 
 **NOTE: there is a `'` symbol above to the left of the `[[ $group... ` that for some reason doesn't render when copying and pasting the above text**
+
+### show systemd unit status
+
+![Screenshot from 2021-07-31 10-36-58](https://user-images.githubusercontent.com/32936898/127726973-7948d755-388a-434a-b4b6-02fb8bc1467d.png)
+
+```zsh
+zstyle ':fzf-tab:complete:systemctl-*:*' fzf-preview 'SYSTEMD_COLORS=1 systemctl status $word'
+```
+
+### show file contents
+
+- directory: ![Screenshot from 2021-07-31 10-40-47](https://user-images.githubusercontent.com/32936898/127727119-3ae41ffe-3674-4672-9c13-eb3d39abb1b4.png)
+- plain text: ![Screenshot from 2021-07-31 11-26-41](https://user-images.githubusercontent.com/32936898/127727346-9fbc6fa4-d8eb-47fa-a0f1-74b5ff130a35.png)
+- image: ![Screenshot from 2021-07-31 10-43-06](https://user-images.githubusercontent.com/32936898/127727123-6330a1e3-b93b-45ad-bdec-22840540e833.png)
+and more! (xls, xlsx, tar.gz, etc)
+
+```zsh
+zstyle ':fzf-tab:complete:*:*' fzf-preview 'less $realpath'
+export LESSOPEN='|~/.lessfilter %s'
+```
+
+```sh
+#! /usr/bin/env sh
+# this is a example of .lessfilter, you can change it
+mime=$(file -b --mime-type "$1")
+category=${mime%%/*}
+kind=${mime##*/}
+if [ -d "$1" ]; then
+	exa --git -hl --color=always --icons "$1"
+elif [ "$category" = image ]; then
+	chafa "$1"
+	exiftool "$1"
+elif [ "$kind" = vnd.openxmlformats-officedocument.spreadsheetml.sheet ] || \
+	[ "$kind" = vnd.ms-excel ]; then
+	in2csv "$1" | xsv table | bat -ltsv --color=always
+elif [ "$category" = text ]; then
+	bat --color=always "$1"
+else
+	lesspipe.sh "$1" | bat --color=always
+fi
+# lesspipe.sh don't use exa, bat and chafa, it use ls and exiftool. so we create a lessfilter.
+```
+
+### environment variable
+
+![Screenshot from 2021-07-31 11-38-47](https://user-images.githubusercontent.com/32936898/127727607-d891dfd0-c95a-45ab-85d5-04ebec802905.png)
+
+```zsh
+zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-|export|unset|expand):*' \
+	fzf-preview 'eval echo \$$word'
+```
+
+**known issues**: cannot display ansi escape code
+
+![image](https://user-images.githubusercontent.com/32936898/127727852-0f34425d-4797-45f4-a040-a2ad7c9a5583.png)
+
+### git
+
+![image](https://user-images.githubusercontent.com/32936898/127728907-eab6b2e8-46c1-4f10-ad2c-0cca35609249.png)
+
+```zsh
+# it is an example. you can change it
+zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview \
+	'git diff $word | delta'|
+zstyle ':fzf-tab:complete:git-log:*' fzf-preview \
+	'git log --color=always $word'
+zstyle ':fzf-tab:complete:git-show:*' fzf-preview \
+	'case "$group" in
+	"commit tag") git show --color=always $word ;;
+	*) git show --color=always $word | delta ;;
+	esac'
+zstyle ':fzf-tab:complete:git-checkout:*' fzf-preview \
+	'case "$group" in
+	"modified file") git diff $word | delta ;;
+	"recent commit object name") git show --color=always $word | delta ;;
+	*) git log --color=always $word ;;
+	esac'
+```
