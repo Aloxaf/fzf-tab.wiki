@@ -136,6 +136,33 @@ zstyle ':fzf-tab:complete:git-checkout:*' fzf-preview \
 	esac'
 ```
 
+### work with pinyin-completion
+
+![image](https://user-images.githubusercontent.com/32936898/128212945-572ad2e1-677d-4426-85d8-46e690263c24.png)
+
+Requirements:
+
+In section [show-file-contents], we have known how to preview a file (directory, other file...)
+
+and we should install <https://github.com/petronny/pinyin-completion>.
+
+when we press <kbd>Ctrl</kbd><kbd>x</kbd>+<kbd>h<kbd>, we will see
+```
+❯ cd Desktop/dj
+tags in context :completion::complete:cd::
+    local-directories  (_cd)
+tags in context :completion::user-expand:::
+    all-expansions expansions original  (_user_expand _ftb__main_complete -ftb-complete)
+```
+
+just change `:completion::user-expand:*` to `:fzf-tab:user-expand:*`.
+
+``
+zstyle ':fzf-tab:user-expand:*' fzf-preview 'less ${(Q)word}'
+```
+
+the `(Q)` unquote the word. if you don't do so, fzf-tab will execute `less '大家\ 0'`not `less '大家 0'`.
+
 ### Other tips
 
 if you don't want to use any alias or you want to use the full path,
