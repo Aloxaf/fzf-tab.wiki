@@ -135,3 +135,17 @@ zstyle ':fzf-tab:complete:git-checkout:*' fzf-preview \
 	*) git log --color=always $word ;;
 	esac'
 ```
+
+### Other tips
+
+if you don't want to use any alias or you want to use the full path,
+you will find the fzf-tab completion tag for man cannot work for `\man` and `/usr/bin/man`.
+
+the method is change your zshrc to
+```
+# this is an example
+zstyle ':fzf-tab:complete:(\\|)run-help:*' fzf-preview 'run-help $word'
+zstyle ':fzf-tab:complete:(\\|*/|)man:*' fzf-preview 'man $word'
+```
+
+now, they can work, because `(\\|*/|)man` can match them.
