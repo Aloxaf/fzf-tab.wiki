@@ -108,12 +108,8 @@ fi
 
 ```zsh
 zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-|export|unset|expand):*' \
-	fzf-preview 'eval echo \$$word'
+	fzf-preview 'echo ${(P)word}'
 ```
-
-**known issues**: cannot display ansi escape code
-
-![image](https://user-images.githubusercontent.com/32936898/127727852-0f34425d-4797-45f4-a040-a2ad7c9a5583.png)
 
 ### git
 
@@ -125,6 +121,8 @@ zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview \
 	'git diff $word | delta'|
 zstyle ':fzf-tab:complete:git-log:*' fzf-preview \
 	'git log --color=always $word'
+zstyle ':fzf-tab:complete:git-help:*' fzf-preview \
+	'git help $word | bat -plman --color=always'
 zstyle ':fzf-tab:complete:git-show:*' fzf-preview \
 	'case "$group" in
 	"commit tag") git show --color=always $word ;;
