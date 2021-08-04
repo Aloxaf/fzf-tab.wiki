@@ -157,7 +157,7 @@ tags in context :completion::user-expand:::
 
 just change `:completion::user-expand:*` to `:fzf-tab:user-expand:*`.
 
-``
+```zsh
 zstyle ':fzf-tab:user-expand:*' fzf-preview 'less ${(Q)word}'
 ```
 
