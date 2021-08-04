@@ -142,11 +142,11 @@ zstyle ':fzf-tab:complete:git-checkout:*' fzf-preview \
 
 Requirements:
 
-In section [show-file-contents], we have known how to preview a file (directory, other file...)
+In section [show-file-contents](#show-file-contents), we have known how to preview a file (directory, other file...)
 
 and we should install <https://github.com/petronny/pinyin-completion>.
 
-when we press <kbd>Ctrl</kbd><kbd>x</kbd>+<kbd>h<kbd>, we will see
+when we press <kbd>Ctrl</kbd><kbd>x</kbd>+<kbd>h</kbd>, we will see
 ```
 ❯ cd Desktop/dj
 tags in context :completion::complete:cd::
