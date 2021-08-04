@@ -83,7 +83,7 @@ export LESSOPEN='|~/.lessfilter %s'
 ```sh
 #! /usr/bin/env sh
 # this is a example of .lessfilter, you can change it
-mime=$(file -b --mime-type "$1")
+mime=$(file -bL --mime-type "$1")
 category=${mime%%/*}
 kind=${mime##*/}
 if [ -d "$1" ]; then
