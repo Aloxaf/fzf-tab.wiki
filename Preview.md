@@ -76,7 +76,7 @@ zstyle ':fzf-tab:complete:systemctl-*:*' fzf-preview 'SYSTEMD_COLORS=1 systemctl
 and more! (xls, xlsx, tar.gz, etc)
 
 ```zsh
-zstyle ':fzf-tab:complete:*:*' fzf-preview 'less $realpath'
+zstyle ':fzf-tab:complete:*:*' fzf-preview 'less ${(Q)realpath}'
 export LESSOPEN='|~/.lessfilter %s'
 ```
 
