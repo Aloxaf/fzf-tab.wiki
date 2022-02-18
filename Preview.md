@@ -118,7 +118,7 @@ zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-|export|unset|
 ```zsh
 # it is an example. you can change it
 zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview \
-	'git diff $word | delta'|
+	'git diff $word | delta'
 zstyle ':fzf-tab:complete:git-log:*' fzf-preview \
 	'git log --color=always $word'
 zstyle ':fzf-tab:complete:git-help:*' fzf-preview \
