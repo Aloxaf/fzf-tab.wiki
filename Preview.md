@@ -136,6 +136,27 @@ zstyle ':fzf-tab:complete:git-checkout:*' fzf-preview \
 	esac'
 ```
 
+Note: This doesn't work if you are using Homebrew's completion for git.
+
+### Homebrew
+
+```
+zstyle ':fzf-tab:complete:brew-(install|uninstall|search|info):*-argument-rest' fzf-preview 'brew info $word'
+```
+
+### tldr
+```
+   zstyle ':fzf-tab:complete:tldr:argument-1' fzf-preview 'tldr --color always $word'
+```
+
+### Commands
+
+```
+ zstyle ':fzf-tab:complete:-command-:*' fzf-preview \
+  ¦ '(out=$(tldr --color always "$word") 2>/dev/null && echo $out) || (out=$(man "$word") 2>/dev/null && echo $out) || (out=$(which "$word") && echo $out) || echo "${(P)word}"'
+```
+
+
 ### work with pinyin-completion
 
 ![image](https://user-images.githubusercontent.com/32936898/128212945-572ad2e1-677d-4426-85d8-46e690263c24.png)
