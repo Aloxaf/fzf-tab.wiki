@@ -16,8 +16,9 @@ My English is not good. You can see [zsh's doc](http://zsh.sourceforge.net/Doc/R
 
 You can use <kbd>C-x h</kbd> to get possible context for a command:
 
-**NOTE:** You need to use `enable-fzf-tab` to active fzf-tab again after this command.
-
+**NOTE:** 
+- You need to use `enable-fzf-tab` to active fzf-tab again after this command.
+- Add `bindkey '^Xh' _complete_help` to your `zshrc` if <kbd>C-x h</kbd> is not bound.
 ```zsh
 ❯ rg -- # Press `C-x h` here
 tags in context :completion::complete:rg::
