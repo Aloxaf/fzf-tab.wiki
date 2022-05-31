@@ -101,6 +101,11 @@ else
 fi
 # lesspipe.sh don't use exa, bat and chafa, it use ls and exiftool. so we create a lessfilter.
 ```
+**NOTE:** To disable or override preview for command options and subcommands, use
+```zsh
+zstyle ':fzf-tab:complete:*:options' fzf-preview 
+zstyle ':fzf-tab:complete:*:argument-1' fzf-preview
+```
 
 ### environment variable
 
