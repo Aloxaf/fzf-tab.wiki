@@ -214,3 +214,24 @@ Set to `full` to show all descriptions, set to `brief` to only show descriptions
 and set to `none` to hide all.
 
 Default value: `zstyle ':fzf-tab:*' show-group full`
+
+### disabled-on
+
+It is possible to use fzf-tab with an allowlist/denylist of commands.
+
+Set to `any` to disable fzf-tab everywhere, set to `files` to disable fzf-tab on files completion, and set to `none` to enable fzf-tab everywhere.
+
+Allowlist:
+
+```zsh
+zstyle ':fzf-tab:*' disabled-on any
+zstyle ':fzf-tab:complete:<command in allowlist>:*' disabled-on none
+```
+
+Denylist:
+
+```zsh
+zstyle ':fzf-tab:complete:<command in denylist>:*' disabled-on any
+```
+
+Default value: `zstyle ':fzf-tab:*' disabled-on none`
