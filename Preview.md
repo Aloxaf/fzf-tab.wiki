@@ -44,7 +44,7 @@ but `$realpath` will be `/usr/bin`, `/usr/lib`.
 
 ## Preview gallery
 
-**Note: if you don't want to spend time to write these configs by yourself, you can try [this zsh plugin](https://github.com/Freed-Wu/fzf-tab-source)**
+**Note: if you don't want to spend time to write these configs by yourself, you can try [this zsh plugin](https://github.com/Freed-Wu/fzf-tab-source).**
 
 Feel free to contribute your preview~
 
