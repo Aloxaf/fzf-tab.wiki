@@ -84,6 +84,12 @@ How many lines does fzf's prompt occupied. You may need to set this to 4 if you 
 
 Default value: 2
 
+### fzf-min-height
+
+Minimal height of fzf's prompt. You may want to increase it if you use `fzf-preview`.
+
+Default value: 0
+
 ### popup-pad
 
 The right and bottom padding of the popup window.
@@ -96,6 +102,20 @@ zstyle ':fzf-tab:complete:cd:*' popup-pad 30 0
 ```
 
 Default value: None
+
+### popup-min-size
+
+Minimal size of the popup window. You may want to increase it if you use `fzf-preview`.
+
+Example:
+```zsh
+# apply to all command
+zstyle ':fzf-tab:*' popup-min-size 50 8
+# only apply to 'diff'
+zstyle ':fzf-tab:complete:diff:*' popup-min-size 80 12
+```
+
+Default Value: 0 0
 
 ### accept-line
 
