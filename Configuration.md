@@ -94,7 +94,7 @@ Default value: 0
 
 The right and bottom padding of the popup window.
 
-It is useful when you want to get preview in the tmux popup window.
+It is exclusively useful for modifying the tmux popup window's padding.
 
 ```zsh
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
