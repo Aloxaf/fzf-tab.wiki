@@ -92,9 +92,7 @@ Default value: 0
 
 ### popup-pad
 
-The right and bottom padding of the popup window.
-
-It is exclusively useful for modifying the tmux popup window's padding.
+The right and bottom padding of the popup window. It is exclusively useful for modifying the tmux popup window's padding.
 
 ```zsh
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
