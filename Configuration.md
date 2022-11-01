@@ -139,7 +139,7 @@ Default value: `zstyle ':fzf-tab:*' continuous-trigger '/'`
 
 ### print-query
 
-Press this key will use current user input as the final completion result ([#148](https://github.com/Aloxaf/fzf-tab/pull/148)).
+Pressing this key will use the currently entered user input as the final completion output ([#148](https://github.com/Aloxaf/fzf-tab/pull/148)).
 
 Default value: `zstyle ':fzf-tab:*' print-query alt-enter`
 
