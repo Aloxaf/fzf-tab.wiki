@@ -42,6 +42,10 @@ If you are completing a path and want to access this path when previewing, then 
 For example, if you are completing directories in `/usr/`, `$word` will be something like `bin`, `lib`,
 but `$realpath` will be `/usr/bin`, `/usr/lib`.
 
+### `$words`
+
+Any array of your current input.
+
 ## Preview gallery
 
 **Note: if you don't want to spend time to write these configs by yourself, you can try [this zsh plugin](https://github.com/Freed-Wu/fzf-tab-source).**
