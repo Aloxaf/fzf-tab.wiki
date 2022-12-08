@@ -1,5 +1,6 @@
+# Configuration
 
-## zstyle
+## Universal
 
 fzf-tab uses zstyle for configuration. It can give you more control over fzf-tab's behavior, eg:
 
@@ -89,31 +90,6 @@ Default value: 2
 Minimal height of fzf's prompt. You may want to increase it if you use `fzf-preview`.
 
 Default value: 0
-
-### popup-pad
-
-The right and bottom padding of the popup window. It is exclusively useful for modifying the tmux popup window's padding.
-
-```zsh
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
-zstyle ':fzf-tab:complete:cd:*' popup-pad 30 0
-```
-
-Default value: None
-
-### popup-min-size
-
-Minimal size of the popup window. You may want to increase it if you use `fzf-preview`.
-
-Example:
-```zsh
-# apply to all command
-zstyle ':fzf-tab:*' popup-min-size 50 8
-# only apply to 'diff'
-zstyle ':fzf-tab:complete:diff:*' popup-min-size 80 12
-```
-
-Default Value: 0 0
 
 ### accept-line
 
@@ -253,3 +229,36 @@ zstyle ':fzf-tab:complete:<command in denylist>:*' disabled-on any
 ```
 
 Default value: `zstyle ':fzf-tab:*' disabled-on none`
+
+## ftb-tmux-popup
+
+### popup-pad
+
+The right and bottom padding of the popup window. It is exclusively useful for modifying the tmux popup window's padding.
+
+```zsh
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:cd:*' popup-pad 30 0
+```
+
+Default value: None
+
+### popup-min-size
+
+Minimal size of the popup window. You may want to increase it if you use `fzf-preview`.
+
+Example:
+```zsh
+# apply to all command
+zstyle ':fzf-tab:*' popup-min-size 50 8
+# only apply to 'diff'
+zstyle ':fzf-tab:complete:diff:*' popup-min-size 80 12
+```
+
+Default Value: 0 0
+
+### popup-smart-tab
+
+Swap tab and btab direction when tmux-popup shows above the cursor.
+
+Default value: yes
