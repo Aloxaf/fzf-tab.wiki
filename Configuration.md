@@ -111,7 +111,7 @@ It's useful when completing a long path.
 
 Default value: `zstyle ':fzf-tab:*' continuous-trigger '/'`
 
-To disable `continuous-trigger` for a specific command, use: ``zstyle ':fzf-tab:*<CMD>*' continuous-trigger ''`
+To disable `continuous-trigger` for a specific command, use: `zstyle ':fzf-tab:*<CMD>*' continuous-trigger ''`
 
 Where `<CMD>` is the command, with aliases expanded.
 
