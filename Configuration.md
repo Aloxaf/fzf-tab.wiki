@@ -111,6 +111,10 @@ It's useful when completing a long path.
 
 Default value: `zstyle ':fzf-tab:*' continuous-trigger '/'`
 
+To disable `continuous-trigger` for a specific command, use: ``zstyle ':fzf-tab:*<CMD>*' continuous-trigger ''`
+
+Where `<CMD>` is the command, with aliases expanded.
+
 ### print-query
 
 Pressing this key will use the currently entered user input as the final completion output ([#148](https://github.com/Aloxaf/fzf-tab/pull/148)).
