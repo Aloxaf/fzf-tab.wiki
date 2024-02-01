@@ -241,7 +241,7 @@ Default value: `zstyle ':fzf-tab:*' disabled-on none`
 The right and bottom padding of the popup window. It is exclusively useful for modifying the tmux popup window's padding.
 
 ```zsh
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
 zstyle ':fzf-tab:complete:cd:*' popup-pad 30 0
 ```
 
