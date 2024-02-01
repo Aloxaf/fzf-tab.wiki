@@ -4,7 +4,7 @@ If you don't know what it is, please read [junegunn/fzf#preview-window](https://
 An example:
 
 ```zsh
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath' # remember to use single quote here!!!
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath' # remember to use single quote here!!!
 ```
 
 ![图片](https://user-images.githubusercontent.com/17017672/97082413-07d23e80-163c-11eb-8743-9726dd2953d7.png)
@@ -31,7 +31,7 @@ This is the description of the group which the `$word` belongs to.
 
 For example, `--accessed` belongs to group named `[option]`, and `README.md` belongs to `[filename]`.
 
-`README.md` belongs to `[filename]` to completing `exa`, but belongs to `[files]` when completing `ls`.
+`README.md` belongs to `[filename]` to completing `eza`, but belongs to `[files]` when completing `ls`.
 
 **NOTE:** To use this variable, please make sure you have set `zstyle ':completion:*:descriptions' format '[%d]'`.
 
@@ -93,7 +93,7 @@ mime=$(file -bL --mime-type "$1")
 category=${mime%%/*}
 kind=${mime##*/}
 if [ -d "$1" ]; then
-	exa --git -hl --color=always --icons "$1"
+	eza --git -hl --color=always --icons "$1"
 elif [ "$category" = image ]; then
 	chafa "$1"
 	exiftool "$1"
@@ -105,7 +105,7 @@ elif [ "$category" = text ]; then
 else
 	lesspipe.sh "$1" | bat --color=always
 fi
-# lesspipe.sh don't use exa, bat and chafa, it use ls and exiftool. so we create a lessfilter.
+# lesspipe.sh don't use eza, bat and chafa, it use ls and exiftool. so we create a lessfilter.
 ```
 **NOTE:** To disable or override preview for command options and subcommands, use
 ```zsh
