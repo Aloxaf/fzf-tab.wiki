@@ -67,6 +67,10 @@ zstyle ':fzf-tab:complete:*' fzf-bindings \
 
 Default value: None
 
+### fzf-bindings-default
+
+Overriden fzf-tab's default bindings
+
 ### fzf-preview
 
 The code for previewing.
