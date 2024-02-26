@@ -5,21 +5,19 @@
 fzf-tab uses zstyle for configuration. It can give you more control over fzf-tab's behavior, eg:
 
 ```zsh
-# disable sort when completing options of any command
-zstyle ':completion:complete:*:options' sort false
-
 # use input as query string when completing zlua
 zstyle ':fzf-tab:complete:_zlua:*' query-string input
 ```
 
-fzf-tab is configured via command like this: `zstyle ':fzf-tab:{context}' tag value`. `fzf-tab` is the top context.
-My English is not good. You can see [zsh's doc](http://zsh.sourceforge.net/Doc/Release/Zsh-Modules.html#The-zsh_002fzutil-Module) for more information about zstyle.
+The basic format of the command is `zstyle ':fzf-tab:{context}' tag value`. `:fzf-tab:` is the top-level context, distinct from the default `:completion:` in zsh's completion system.
 
-You can use <kbd>C-x h</kbd> to get possible context for a command:
+You can take a look at [zsh's doc](http://zsh.sourceforge.net/Doc/Release/Zsh-Modules.html#The-zsh_002fzutil-Module) for moreinformation about zstyle.
 
-**NOTE:** 
-- You need to use `enable-fzf-tab` to active fzf-tab again after this command.
-- Add `bindkey '^Xh' _complete_help` to your `zshrc` if <kbd>C-x h</kbd> is not bound.
+To get possible context for a command, you can use <kbd>C-x h</kbd>.
+
+> [!note]
+>- You need to use `enable-fzf-tab` to active fzf-tab again after this command.
+>- Add `bindkey '^Xh' _complete_help` to your `zshrc` if <kbd>C-x h</kbd> is not bound.
 ```zsh
 ❯ rg -- # Press `C-x h` here
 tags in context :completion::complete:rg::
@@ -30,27 +28,25 @@ tags in context :completion::files-enhance:::
     globbed-files  (_files _files_enhance)
 ```
 
-Here are available tags in `fzf-tab` context:
+Here are the available tags in `fzf-tab` context:
 
 ### fzf-command
 
+Default value: `zstyle ':fzf-tab:*' fzf-command fzf`
+
 Specify the fuzzy search program.
 
-By default, fzf-tab use orignal fzf as the fuzzy searcher. But it also provides a wrapper named `ftb-tmux-popup`,
+By default, fzf-tab use the original `fzf` as the fuzzy searcher. But it also provides a wrapper named `ftb-tmux-popup`,`
 which can use tmux popup (**require tmux 3.2**) to show results.
 
 [![asciicast](https://asciinema.org/a/mOPwOBRnDaPFNI13V5V3eGhhJ.svg)](https://asciinema.org/a/mOPwOBRnDaPFNI13V5V3eGhhJ)
 
-You can enable it with `zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup`
-
-Default value:
-```zsh
-zstyle ':fzf-tab:*' fzf-command fzf
-```
+> [!tip]
+> `ftb-tmux-popup` can also be used as a general fzf wrapper, eg `fc -rl 1 | ftb-tmux-popup -n "2.." --tiebreak=index --prompt="cmd> "`
 
 ### fzf-bindings
 
-It can be used to add custom keybindings to fzf, like
+It can be used to append custom keybindings to fzf, like
 `zstyle ':fzf-tab:*' fzf-bindings 'ctrl-j:accept' 'ctrl-a:toggle-all'`
 
 These bindings are simply passed through to fzf. See the fzf manual for more details.
@@ -65,8 +61,6 @@ zstyle ':fzf-tab:complete:*' fzf-bindings \
     'ctrl-e:execute-silent({_FTB_INIT_}kwrite "$realpath")'
 ```
 
-Default value: None
-
 ### fzf-bindings-default
 
 Overriden fzf-tab's default bindings
@@ -79,7 +73,7 @@ For more information about previewing, please see [Preview](https://github.com/A
 
 ### fzf-flags
 
-Any extra flags for fzf-command. 
+Any extra flags for the fzf-command. 
 
 Default value: None
 
