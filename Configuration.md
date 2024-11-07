@@ -150,7 +150,7 @@ Default value: `zstyle ':fzf-tab:*' prefix '·'`
 
 Color when there is no group.
 
-Default value: `zstyle ':fzf-tab:*' default-color $'\033[37m'` (white)
+Default value: None
 
 ### single-group
 
