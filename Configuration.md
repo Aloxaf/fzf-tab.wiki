@@ -206,8 +206,14 @@ printc() {
 
 When `zstyle ':completion:*:descriptions' format` is set, fzf-tab will display these group descriptions as headers.
 
-Set to `full` to show all descriptions, set to `brief` to only show descriptions for groups with duplicate members,
-and set to `none` to hide all.
+There are four options for `zstyle ':fzf-tab:*' show-group`:
+
+1. `full` to show all descriptions
+1. `brief` to only show descriptions for groups with duplicate members, replacing other `${group}` values with `__hide__`.
+1. `none` to show no headers and replace all `${group}` values with `__hide__`
+1. `quiet` to show no headers while still providing the original `${group}` value(s) for use in FZF preview/shell commands -- see [#518](https://github.com/Aloxaf/fzf-tab/pull/518) for details
+
+Note that for the first three options, when a description header is not shown, its `${group}` [preview variable](https://github.com/Aloxaf/fzf-tab/wiki/Preview#variables) is set to a value of `__hide__`.
 
 Default value: `zstyle ':fzf-tab:*' show-group full`
 
