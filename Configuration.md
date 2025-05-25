@@ -11,7 +11,7 @@ zstyle ':fzf-tab:complete:_zlua:*' query-string input
 
 The basic format of the command is `zstyle ':fzf-tab:{context}' tag value`. `:fzf-tab:` is the top-level context, distinct from the default `:completion:` in zsh's completion system.
 
-You can take a look at [zsh's doc](http://zsh.sourceforge.net/Doc/Release/Zsh-Modules.html#The-zsh_002fzutil-Module) for moreinformation about zstyle.
+You can take a look at [zsh's doc](http://zsh.sourceforge.net/Doc/Release/Zsh-Modules.html#The-zsh_002fzutil-Module) for more information about zstyle.
 
 To get possible context for a command, you can use <kbd>C-x h</kbd>.
 
