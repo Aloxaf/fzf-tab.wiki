@@ -270,6 +270,6 @@ Default Value: 0 0
 Swap tab and btab direction when tmux-popup shows above the cursor.
 
 Default value: yes
->NOTE: This default value prevents binding tab and shift-tab (btab)
-
-You can disable with: `zstyle ':fzf-tab:*' popup-smart-tab no`
+> [!note]
+>- The default value (yes) prevents binding tab and shift-tab (btab)
+>- You can disable with: `zstyle ':fzf-tab:*' popup-smart-tab no`
