@@ -151,7 +151,7 @@ Note: This doesn't work if you are using Homebrew's completion for git.
 ### Homebrew
 
 ```
-zstyle ':fzf-tab:complete:brew-(install|uninstall|search|info):*-argument-rest' fzf-preview 'brew info $word'
+zstyle ':fzf-tab:complete:brew-(install|uninstall|search|info):*-argument-rest' fzf-preview 'HOMEBREW_COLOR=1 brew info $word'
 ```
 
 ### tldr
