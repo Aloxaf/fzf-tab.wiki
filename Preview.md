@@ -207,3 +207,99 @@ zstyle ':fzf-tab:complete:(\\|*/|)man:*' fzf-preview 'man $word'
 ```
 
 now, they can work, because `(\\|*/|)man` can match them.
+
+<details>
+<summary><strong>Putting it all together</strong></summary>
+Uses kitty, eza, bat, hexyl and pdftoppm (from poppler).
+
+```zsh
+zstyle ':fzf-tab:complete:*:*' fzf-preview '
+	# colors (use \033 instead of \e for awk)
+	BLUE="\033[34m"
+	OCHRE="\033[33m"
+	ITALIC="\033[3m"
+	RESET="\033[0m"
+
+	# if $realpath is set, complete a path
+	[[ -n $realpath ]] && group="[file]"
+
+	case $group in
+		"[file]")
+			case $(file --mime-type --brief $realpath) in
+				# example using the kitty terminal emulator to render images
+				"inode/directory") eza -1al --git --group-directories-first --color=always --icons $realpath ;;
+				"application/pdf") pdftoppm -singlefile -jpeg -jpegopt quality=50 $realpath |
+						     kitten icat --clear --transfer-mode=stream --unicode-placeholder \
+						       --place=${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0 ;;
+				*image*) kitty icat --clear --transfer-mode=stream --unicode-placeholder --stdin=no \
+					         --place=${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0 $realpath ;;
+				*text*) bat --plain --color=always $realpath ;;
+				*) hexyl --border=none --terminal-width=$FZF_PREVIEW_COLUMNS $realpath ;;
+			esac
+			;;
+		"[parameter]")
+			case $word in
+				path|PATH)
+					echo -e ${PATH//:/\\n}
+					;;
+				fpath|FPATH)
+					echo ${(F)fpath}
+					;;
+				*)
+					printenv $word
+					;;
+			esac
+			;;
+		"[external command]"|"[executable file]")
+			(MANWIDTH=$FZF_PREVIEW_COLUMNS man $word 2>/dev/null | bat -plman --color=always) || \
+				(out=which $word && echo $out) || \
+				echo ${(P)word}
+			;;
+		"[shell function]")
+			autoload +X $word
+			which $word | bat --plain --language=zsh 
+			;;
+		"[alias]"|"[regular alias]")
+			source .zshrc # or wherever your aliases are defined
+			if [[ $aliases[$word] ]]; then
+				out="$aliases[$word]"
+			else
+				# Support for https://github.com/olets/zsh-abbr
+				# fpath+=("$HOME/.local/share/zsh/antidote//github.com/olets/zsh-abbr")
+				# source "/path/to/plugin/olets/zsh-abbr/zsh-abbr.plugin.zsh"
+				# out=$(abbr expand $word)
+			fi
+			if [[ -n $out ]]; then
+				echo -en "$BLUE$word $OCHRE$ITALIC-> $RESET"
+				echo $out | bat --plain --language=zsh
+			fi
+			;;
+		"[process ID]")
+				ps --pid=$word \
+					-o pid= -o ppid= -o user= -o %cpu= -o %mem= -o etime= -o stat= -o cmd= -ww |
+				awk -v OCHRE="$OCHRE" -v BLUE="$BLUE" -v RESET="$RESET" "{
+					pid=\$1; ppid=\$2; user=\$3; cpu=\$4; mem=\$5; time=\$6; state=\$7
+					\$1=\$2=\$3=\$4=\$5=\$6=\$7=\"\"
+					sub(/^ +/, \"\")
+					cmd=\$0
+
+					printf \"%sCmd%s:   %s%s%s\n\",   OCHRE, RESET, BLUE, cmd, RESET
+					printf \"%sCPU%s:   %s%s%s\n\",   OCHRE, RESET, BLUE, cpu, RESET
+					printf \"%sMEM%s:   %s%s%s\n\",   OCHRE, RESET, BLUE, mem, RESET
+					printf \"%sTime%s:  %s%s%s\n\",   OCHRE, RESET, BLUE, time, RESET
+					printf \"%sState%s: %s%s%s\n\",   OCHRE, RESET, BLUE, state, RESET
+					printf \"%sPID%s:   %s%s%s\n\",   OCHRE, RESET, BLUE, pid, RESET
+					printf \"%sPPID%s:  %s%s%s\n\",   OCHRE, RESET, BLUE, ppid, RESET
+					printf \"%sUser%s:  %s%s%s\n\",   OCHRE, RESET, BLUE, user, RESET
+				}"
+			;;
+		*"unit]")
+			SYSTEMD_COLORS=1 systemctl status $word
+			;;
+		*)
+			echo ${group:1:-1}
+			;;
+	esac'
+```
+
+</details>
